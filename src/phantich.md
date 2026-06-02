@@ -1,15 +1,21 @@
-# Phân tích: Vì sao không dùng System.out.println() trên Production
+# Phân tích Log Levels
 
-- Không lưu trữ lịch sử log:
-    - System.out.println() chỉ in ra console.
-    - Khi ứng dụng restart hoặc server gặp sự cố, toàn bộ thông tin đã in có thể bị mất.
-    - Khó điều tra nguyên nhân lỗi sau khi sự cố xảy ra.
+## 1. Áp dụng mã giảm giá thành công
+- Mức log: INFO
+- Lý do:
+  - Đây là luồng xử lý bình thường của hệ thống.
+  - Dùng để theo dõi hoạt động thành công.
 
-- Không hỗ trợ phân cấp mức độ log:
-    - Không phân biệt được INFO, DEBUG, WARN, ERROR.
-    - Khó lọc và tìm kiếm các lỗi quan trọng trong hệ thống lớn.
+## 2. Người dùng nhập mã hết hạn hoặc mã không hợp lệ
+- Mức log: WARN
+- Lý do:
+  - Đây là lỗi nghiệp vụ do dữ liệu đầu vào của người dùng.
+  - Hệ thống vẫn hoạt động bình thường.
+  - Không cần xử lý khẩn cấp nhưng nên ghi nhận để theo dõi.
 
-- Hiệu năng và khả năng quản lý kém:
-    - Không hỗ trợ ghi log ra file, database hoặc hệ thống giám sát tập trung.
-    - Không thể cấu hình bật/tắt log theo môi trường (Development, Test, Production).
-    - Khó theo dõi và bảo trì khi số lượng log tăng lên.
+## 3. Mất kết nối Database hoặc lỗi hệ thống
+- Mức log: ERROR
+- Lý do:
+  - Đây là lỗi nghiêm trọng từ hệ thống.
+  - Có thể làm chức năng hoạt động sai hoặc ngừng hoạt động.
+  - Cần được ưu tiên kiểm tra và khắc phục.
