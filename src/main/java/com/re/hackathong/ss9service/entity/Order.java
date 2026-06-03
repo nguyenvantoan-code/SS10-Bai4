@@ -10,27 +10,25 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "products", indexes = {
-    @Index(name = "idx_sku", columnList = "sku", unique = true)
-})
+@Table(name = "orders")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Product {
+public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name", nullable = false)
-    private String name;
+    @Column(name = "total_amount", nullable = false)
+    private Double totalAmount;
 
-    @Column(name = "quantity", nullable = false)
-    private Long quantity;
+    @Column(name = "discount_amount")
+    private Double discountAmount;
 
-    @Column(name = "sku", unique = true, nullable = false)
-    private String sku;
+    @Column(name = "final_amount", nullable = false)
+    private Double finalAmount;
 
     @Column(name = "created_at", updatable = false)
     @CreationTimestamp

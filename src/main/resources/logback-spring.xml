@@ -4,7 +4,7 @@
     <!-- ======================== DEV PROFILE ======================== -->
     <springProfile name="dev">
 
-        <!-- Console Appender -->
+        <!-- Console Appender cho development -->
         <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
             <encoder>
                 <pattern>
@@ -13,16 +13,20 @@
             </encoder>
         </appender>
 
+        <!-- Root Logger: DEBUG level chỉ in ra Console -->
         <root level="DEBUG">
             <appender-ref ref="CONSOLE"/>
         </root>
+
+        <!-- Logger riêng cho application -->
+        <logger name="com.re.hackathong.ss9service" level="DEBUG"/>
 
     </springProfile>
 
     <!-- ======================== PROD PROFILE ======================== -->
     <springProfile name="prod">
 
-        <!-- File Appender với Rolling Policy -->
+        <!-- File Appender với Rolling Policy cho production -->
         <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
 
             <!-- File log hiện tại -->
@@ -35,29 +39,32 @@
                 </pattern>
             </encoder>
 
-            <!-- Rolling Policy: Cắt file khi vượt 10MB + nén + lưu 30 ngày -->
+            <!-- Rolling Policy: Cắt file khi vượt 100MB + nén + lưu 30 ngày -->
             <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
 
                 <!-- Định dạng tên file khi nén: app-2026-06-03.1.log.gz -->
                 <fileNamePattern>logs/app-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
 
-                <!-- Cắt file khi vượt 10MB -->
-                <maxFileSize>10MB</maxFileSize>
+                <!-- Cắt file khi vượt 100MB -->
+                <maxFileSize>100MB</maxFileSize>
 
                 <!-- Lưu tối đa 30 ngày -->
                 <maxHistory>30</maxHistory>
 
-                <!-- Tổng dung lượng tối đa của tất cả files (1GB) -->
-                <totalSizeCap>1GB</totalSizeCap>
+                <!-- Tổng dung lượng tối đa (2GB) -->
+                <totalSizeCap>2GB</totalSizeCap>
 
             </rollingPolicy>
 
         </appender>
 
-        <!-- Root logger -->
+        <!-- Root Logger: INFO level chỉ ghi vào File, NOT Console -->
         <root level="INFO">
             <appender-ref ref="FILE"/>
         </root>
+
+        <!-- Logger riêng cho application -->
+        <logger name="com.re.hackathong.ss9service" level="INFO"/>
 
     </springProfile>
 
