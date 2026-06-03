@@ -1,19 +1,21 @@
 package com.re.hackathong.ss9service.entity;
-
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CartItem{
-    private Long id;
-    private String userId;
-    private String productId;
-    private Integer quantity;
-}
+public class UserAccount {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne
+    private User user;
+
+    private Double balance;
+}
